@@ -68,16 +68,16 @@ const UserLayout = () => {
 
       }
 
-      console.log("user from userLayout.jsx",user);
+    //   console.log("user from userLayout.jsx",user);
       
 
     }, [user])
 
    
     const handleAccountMode =()=>{
-
+     console.log("handleAccountMode before:",activeView);
      toggleViewMode();
-     console.log("handleAccountMode:",activeView);
+     console.log("handleAccountMode after:",activeView);
      
 
      if(activeView==='Admin'){
@@ -86,12 +86,9 @@ const UserLayout = () => {
         navigate('/AdminDashBoard');
      }
      else if(activeView === 'SuperAdmin'){
-         navigate('/searchAdmin')
+         navigate('/admin/SuperAdminDashboard')
      }
         
-
-
-
     }
 
 
@@ -110,19 +107,19 @@ const UserLayout = () => {
                        
 
           const body =JSON.stringify({[field]:value});
-          console.log("field from updateUserDetailOnServer :",body);
+        //   console.log("field from updateUserDetailOnServer :",body);
           const response  = await fetchWithAutoRefresh(`${API_URL}/api/updateProfile`,'PUT','application/json', body);
 
-           console.log("response from useLayout.jsx :",UserLayout);
+        //    console.log("response from useLayout.jsx :",UserLayout);
 
-           console.log("response from userLayout.jsx nedd currere :",response);
+        //    console.log("response from userLayout.jsx nedd currere :",response);
 
     
         if(response.success)
 
            {
 
-                console.log("user data updated successfully from userLayout :", response);
+                
                  await  updateUser(response.user);
                  alert("Profile Updated Successfully");
                  return true;

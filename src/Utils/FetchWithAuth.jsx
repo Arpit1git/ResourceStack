@@ -67,9 +67,9 @@ export const fetchWithAutoRefresh = async (url, method = 'GET', contentType = 'a
             }
         }
 
-        console.log("response from fetchWithAutoRefresh:",response);
+        // console.log("response from fetchWithAutoRefresh:",response);
         const data = await response.json();
-        console.log("data from fetchWithAutoRefresh:",data);
+        // console.log("data from fetchWithAutoRefresh:",data);
         return data;
 
     } catch (error) {

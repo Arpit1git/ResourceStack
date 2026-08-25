@@ -14,11 +14,13 @@ export const AuthProvider = ({ children }) => {
 
     const API_URL = import.meta.env.VITE_API_URL;
 
+    // console.log("ActiveView before",activeView);
 
     const toggleViewMode = () => {
         if (user?.isUser === 'Admin') {
             setActiveView(prev => prev === 'Admin' ? 'Student' : 'Admin');
             
+            console.log("ActiveView after",activeView);
         }
 
         else if (user?.isUser === 'SuperAdmin') {
@@ -26,7 +28,7 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
-     console.log("1st data:from /AuthContext:",user);
+     
 
 
     useEffect(() => {
@@ -36,7 +38,7 @@ export const AuthProvider = ({ children }) => {
 
             //    const data = await response.json();
 
-           console.log("2nd data:from /AuthContext:",data);
+         
            
 
            if(data.success){
@@ -72,6 +74,8 @@ export const AuthProvider = ({ children }) => {
         setUser(userData);
         // FIX: Also set activeView on login
         setActiveView(userData.isUser);
+        console.log("ActiveView",activeView);
+        
     };
 
 

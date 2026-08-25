@@ -46,8 +46,8 @@ const Login = () => {
           body: JSON.stringify({ email, password }),
       });
 
-      console.log(`respomnse:${response}`);
-      console.log("\n response:",response);
+      // console.log(`respomnse:${response}`);
+      // console.log("\n response:",response);
       
       
 
